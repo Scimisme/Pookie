@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta cjarset="UTF-8">
+        <title>Be my valentine?</title>
+
+        <style>
+            body {
+                margin: 0;
+                height: 100vh;
+                background: pink;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-family: Ariel, sans-serif;
+            }
+
+            .card {
+                position: relative;
+                background: white;
+                padding: 30px;
+                border-radius: 20px;
+                text-align: center;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+            }
+
+            button{
+                font-size: 18px;
+                padding: 10px 20px;
+                margin: 10px;
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            #yes {
+                background-color: hotpink;
+                color: white;
+            }
+
+            #no {
+                background-color: lightgray;
+                position: absolute;
+                transition: left 0.3s ease, top 0.3s ease;
+            }
+            
+        </style>
+    </head>
+
+    <body>
+        <div class="card">
+            <h1>Will you be my valentine?</h1>
+
+            <img 
+            src="https://media.tenor.com/RGsJYjA5gOsAAAAj/peach-goma.gif" 
+            alt="cute peach goma gif" 
+            style="width:200px; margin:15px auto; display:block;"
+            >
+
+            <button id="yes" onclick="yesClick()">Yes</button>
+            <button id="no" onmouseover="moveNo()">No</button>
+        </div>
+
+        <script>
+            let noMoves = 0; // counts how many times the "No" button has moved
+            const maxChase = 10; // number of times before showing the message
+
+            function yesClick() {
+                document.body.innerHTML = `
+                <div style="
+                    height:100vh;
+                    display: flex;
+                    flex-direction:column;
+                    justify-content:center;
+                    align-items:center;
+                    background:pink;
+                    font-family: Arial;">
+                    <h1>Yay!</h1>
+                    <img 
+                        src="https://gifdb.com/images/high/cute-love-swirl-around-cat-9c27zdppmrnmzx4c.gif"
+                        alt="gif"
+                        style="width:300px; margin-top:20px;"
+        >
+                </div>    
+                `;
+            }
+            function moveNo() {
+                    const noBtn = document.getElementById("no");
+                    const card = document.querySelector(".card");
+                    const rect = card.getBoundingClientRect();
+
+                    // Current position
+                    const currentX = noBtn.offsetLeft;
+                    const currentY = noBtn.offsetTop;
+
+                    // Maximum step size in pixels
+                    const maxStep = 100; // larger step for more movement
+
+                    // New position relative to current
+                    let x = currentX + (Math.random() * 2 - 1) * maxStep;
+                    let y = currentY + (Math.random() * 2 - 1) * maxStep;
+
+                    // Allow a bit outside the card
+                    const buffer = 50; // pixels the button can go beyond the card
+                    const maxX = rect.width - noBtn.offsetWidth + buffer;
+                    const maxY = rect.height - noBtn.offsetHeight + buffer;
+                    const minX = -buffer;
+                    const minY = -buffer;
+
+                    // Keep the button inside the extended range
+                    x = Math.max(minX, Math.min(x, maxX));
+                    y = Math.max(minY, Math.min(y, maxY));
+
+                    // Apply new position
+                    noBtn.style.left = `${x}px`;
+                    noBtn.style.top = `${y}px`;
+
+                noMoves++;
+                if (noMoves === maxChase) {
+                    const message = document.createElement("p");
+                    message.textContent = "Nooo :(";
+                    message.style.color = "hotpink";
+                    message.style.marginTop = "10px";
+                    message.style.fontWeight = "bold";
+                    card.appendChild(message);
+                }
+            }
+
+        </script>
+    </body>
+</html>
